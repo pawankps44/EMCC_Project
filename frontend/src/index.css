@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+}
+
+@layer components {
+  .card { @apply bg-white border border-black/10 rounded-2xl; }
+  .meta { @apply font-mono text-sm text-black/55; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition bg-forest text-white hover:bg-forest-dark disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-gold { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition bg-gold text-white hover:bg-gold-dark disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition border border-black/15 bg-white text-ink hover:bg-black/[0.03] disabled:opacity-50 disabled:cursor-not-allowed; }
+}
+
+/* Placecard labels: 99.1 x 38.1 mm, 14 per A4 (2 x 7), portrait, centred. */
+.placecard-sheet {
+  width: 200.7mm; /* 2 x 99.1 + 2.5mm column gap */
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0;
+}
+.placecard {
+  display: inline-block;
+  vertical-align: top;
+  width: 99.1mm;
+  height: 38.1mm;
+  box-sizing: border-box;
+  padding: 4mm 5mm;
+  margin: 0 2.5mm 0 0;
+  overflow: hidden;
+  font-size: 10px;
+  border: 1px dashed #cbd5cf;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.placecard:nth-child(2n) { margin-right: 0; }
+
+@media print {
+  body { background: #fff; margin: 0; }
+  .no-print { display: none !important; }
+  .print-doc { display: none !important; }
+  body.print-allergen .doc-allergen,
+  body.print-menu .doc-menu,
+  body.print-placecards .doc-placecards { display: block !important; }
+  .doc-card { border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+  .placecard { border: none; }
+}
